@@ -1,8 +1,19 @@
 //! The `Poh` module provides an object for generating a Proof of History.
+fn blake3_hash(data: &[u8]) -> solana_hash::Hash {
+    let result = blake3::hash(data);
+    solana_hash::Hash::new(result.as_bytes())
+}
+
+fn blake3_hashv(data: &[&[u8]]) -> solana_hash::Hash {
+    let mut hasher = blake3::Hasher::new();
+    for d in data { hasher.update(d); }
+    solana_hash::Hash::new(hasher.finalize().as_bytes())
+}
+
 use {
     log::*,
     solana_hash::Hash,
-    solana_sha256_hasher::{hash, hashv},
+    blake3,
     std::time::{Duration, Instant},
 };
 
@@ -65,7 +76,7 @@ impl Poh {
         let num_hashes = std::cmp::min(self.remaining_hashes_until_tick - 1, max_num_hashes);
 
         for _ in 0..num_hashes {
-            self.hash = hash(self.hash.as_ref());
+            self.hash = blake3_hash(self.hash.as_ref());
         }
         self.num_hashes += num_hashes;
         self.remaining_hashes_until_tick -= num_hashes;
@@ -79,7 +90,7 @@ impl Poh {
             return None; // Caller needs to `tick()` first
         }
 
-        self.hash = hashv(&[self.hash.as_ref(), mixin.as_ref()]);
+        self.hash = blake3_hashv(&[self.hash.as_ref(), mixin.as_ref()]);
         let num_hashes = self.num_hashes + 1;
         self.num_hashes = 0;
         self.remaining_hashes_until_tick -= 1;
@@ -109,7 +120,7 @@ impl Poh {
         // All subsequent entries will have 1.
         let mut num_hashes = self.num_hashes + 1;
         entries.extend(mixins.iter().map(|mixin| {
-            self.hash = hashv(&[self.hash.as_ref(), mixin.as_ref()]);
+            self.hash = blake3_hashv(&[self.hash.as_ref(), mixin.as_ref()]);
             let entry = PohEntry {
                 num_hashes,
                 hash: self.hash,
@@ -126,7 +137,7 @@ impl Poh {
     }
 
     pub fn tick(&mut self) -> Option<PohEntry> {
-        self.hash = hash(self.hash.as_ref());
+        self.hash = blake3_hash(self.hash.as_ref());
         self.num_hashes += 1;
         self.remaining_hashes_until_tick -= 1;
 
@@ -177,7 +188,7 @@ mod tests {
         crate::poh::{Poh, PohEntry},
         assert_matches::assert_matches,
         solana_hash::Hash,
-        solana_sha256_hasher::{hash, hashv},
+        blake3,
         std::time::Duration,
     };
 
@@ -191,7 +202,7 @@ mod tests {
                 current_hash = hash(current_hash.as_ref());
             }
             current_hash = match mixin {
-                Some(mixin) => hashv(&[current_hash.as_ref(), mixin.as_ref()]),
+                Some(mixin) => blake3_hashv(&[current_hash.as_ref(), mixin.as_ref()]),
                 None => hash(current_hash.as_ref()),
             };
             if current_hash != entry.hash {
@@ -243,7 +254,7 @@ mod tests {
         let zero = Hash::default();
         let one = hash(zero.as_ref());
         let two = hash(one.as_ref());
-        let one_with_zero = hashv(&[zero.as_ref(), zero.as_ref()]);
+        let one_with_zero = blake3_hashv(&[zero.as_ref(), zero.as_ref()]);
 
         let mut poh = Poh::new(zero, None);
         assert!(verify(
