@@ -934,7 +934,7 @@ version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "16e2cdb6d5ed835199484bb92bb8b3edd526effe995c61732580439c1a67e2e9"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "flate2",
  "http 1.4.0",
  "log",
@@ -1078,12 +1078,6 @@ name = "base16ct"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4c7f02d4ea65f2c1853089ffd8d2787bdbc63de2f0d29dedbcf8ccdfa0ccd4cf"
-
-[[package]]
-name = "base64"
-version = "0.13.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9e1b586273c5702936fe7b7d6896644d8be71e6314cfe09d3167c95f712589e8"
 
 [[package]]
 name = "base64"
@@ -3056,7 +3050,7 @@ version = "0.1.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "96547c2556ec9d12fb1578c4eaf448b04993e7fb79cbaad930a656880a6bdfa0"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "bytes",
  "futures-channel",
  "futures-util",
@@ -3692,7 +3686,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e79019718125edc905a079a70cfa5f3820bc76139fc91d6f9abc27ea2a887139"
 dependencies = [
  "arrayref",
- "base64 0.22.1",
+ "base64",
  "digest 0.9.0",
  "hmac-drbg",
  "libsecp256k1-core",
@@ -4422,11 +4416,12 @@ dependencies = [
 
 [[package]]
 name = "pem"
-version = "1.1.1"
+version = "3.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8835c273a76a90455d7344889b0964598e3316e2a79ede8e36f16bdcf2228b8"
+checksum = "1d30c53c26bc5b31a98cd02d20f25a7c8567146caf63ed593a9d87b2775291be"
 dependencies = [
- "base64 0.13.1",
+ "base64",
+ "serde_core",
 ]
 
 [[package]]
@@ -5068,7 +5063,7 @@ version = "0.12.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "bytes",
  "futures-channel",
  "futures-core",
@@ -5108,7 +5103,7 @@ version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ab3f43e3283ab1488b624b44b0e988d0acea0b3214e694730a055cb6b2efa801"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "bytes",
  "futures-channel",
  "futures-core",
@@ -5765,7 +5760,7 @@ version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a45432dc6b645c982d4ef68966b4507fb57d98ca67289df780cd7ca4a4369f5e"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "log",
  "openssl",
  "serde",
@@ -5801,7 +5796,7 @@ version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2e859df029d160cb88608f5d7df7fb4753fd20fdfb4de5644f3d8b8440841721"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "bytes",
  "futures 0.3.32",
  "httparse",
@@ -5847,7 +5842,7 @@ name = "solana-account-decoder"
 version = "4.2.0-alpha.0"
 dependencies = [
  "Inflector",
- "base64 0.22.1",
+ "base64",
  "bincode",
  "bs58",
  "bv",
@@ -5886,7 +5881,7 @@ dependencies = [
 name = "solana-account-decoder-client-types"
 version = "4.2.0-alpha.0"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "bs58",
  "serde",
  "serde_json",
@@ -6155,7 +6150,7 @@ version = "3.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "654ea8d31bbb4b0b9c28f9c545edb32691de27d4e2fc0e252c1ff47da50c5f2a"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "blst",
  "blstrs",
  "bytemuck",
@@ -6330,7 +6325,7 @@ version = "4.2.0-alpha.0"
 dependencies = [
  "Inflector",
  "agave-reserved-account-keys",
- "base64 0.22.1",
+ "base64",
  "chrono",
  "clap",
  "console 0.16.3",
@@ -7256,7 +7251,7 @@ dependencies = [
 name = "solana-lattice-hash"
 version = "4.2.0-alpha.0"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "blake3",
  "bs58",
  "bytemuck",
@@ -7781,7 +7776,7 @@ dependencies = [
 name = "solana-program-runtime"
 version = "4.2.0-alpha.0"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "bincode",
  "cfg-if 1.0.4",
  "itertools 0.14.0",
@@ -7830,7 +7825,7 @@ dependencies = [
  "agave-logger",
  "assert_matches",
  "async-trait",
- "base64 0.22.1",
+ "base64",
  "bincode",
  "chrono-humanize",
  "log",
@@ -8007,7 +8002,7 @@ version = "4.2.0-alpha.0"
 dependencies = [
  "agave-feature-set",
  "agave-snapshots",
- "base64 0.22.1",
+ "base64",
  "bs58",
  "crossbeam-channel",
  "dashmap",
@@ -8086,7 +8081,7 @@ name = "solana-rpc-client"
 version = "4.2.0-alpha.0"
 dependencies = [
  "async-trait",
- "base64 0.22.1",
+ "base64",
  "bincode",
  "bs58",
  "futures 0.3.32",
@@ -8156,7 +8151,7 @@ dependencies = [
 name = "solana-rpc-client-types"
 version = "4.2.0-alpha.0"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "bs58",
  "semver",
  "serde",
@@ -8191,7 +8186,7 @@ dependencies = [
  "arc-swap",
  "arrayref",
  "assert_matches",
- "base64 0.22.1",
+ "base64",
  "bincode",
  "bytemuck",
  "crossbeam-channel",
@@ -9347,7 +9342,7 @@ name = "solana-storage-bigtable"
 version = "4.2.0-alpha.0"
 dependencies = [
  "agave-reserved-account-keys",
- "base64 0.22.1",
+ "base64",
  "bincode",
  "bzip2",
  "flate2",
@@ -9689,7 +9684,7 @@ version = "4.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1632b69b4f72489db5949a10e8308c229dfa003f99ecaa7477b376807c7b81f4"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "bincode",
  "bytemuck",
  "bytemuck_derive",
@@ -9734,7 +9729,7 @@ dependencies = [
  "agave-feature-set",
  "agave-snapshots",
  "arc-swap",
- "base64 0.22.1",
+ "base64",
  "bincode",
  "crossbeam-channel",
  "log",
@@ -9909,7 +9904,7 @@ version = "4.2.0-alpha.0"
 dependencies = [
  "Inflector",
  "agave-reserved-account-keys",
- "base64 0.22.1",
+ "base64",
  "bincode",
  "borsh",
  "bs58",
@@ -9947,7 +9942,7 @@ dependencies = [
 name = "solana-transaction-status-client-types"
 version = "4.2.0-alpha.0"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "bincode",
  "bs58",
  "serde",
@@ -10193,7 +10188,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9602bcb1f7af15caef92b91132ec2347e1c51a72ecdbefdaefa3eac4b8711475"
 dependencies = [
  "aes-gcm-siv",
- "base64 0.22.1",
+ "base64",
  "bincode",
  "bytemuck",
  "bytemuck_derive",
@@ -10230,7 +10225,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "09670ff59f60e6ddc2209c2e4353992a9b9f01d4e244f3e9d67bd5146e33d388"
 dependencies = [
  "aes-gcm-siv",
- "base64 0.22.1",
+ "base64",
  "bincode",
  "bytemuck",
  "bytemuck_derive",
@@ -11056,7 +11051,7 @@ checksum = "ac2a5518c70fa84342385732db33fb3f44bc4cc748936eb5833d2df34d6445ef"
 dependencies = [
  "async-trait",
  "axum",
- "base64 0.22.1",
+ "base64",
  "bytes",
  "h2",
  "http 1.4.0",
